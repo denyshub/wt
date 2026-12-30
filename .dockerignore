@@ -1,0 +1,7 @@
+.venv/
+.git/
+.idea/
+.agents/
+.aws/
+.codex/
+**/__pycache__/

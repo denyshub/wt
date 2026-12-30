@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f0f0f">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Кіноколо — дивіться разом</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="VideoHubik — новий сеанс">
+        <span class="brand-mark" aria-hidden="true"><i class="triangle"></i></span>
+        VideoHubik
+      </a>
+      <div class="header-actions">
+        <button class="button outline" id="join-room" type="button" aria-haspopup="dialog">За кодом</button>
+        <button class="button outline new-room" id="new-room" type="button"><span aria-hidden="true">+</span> Нова кімната</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell main">
+    <div class="room-header">
+      <h1>Кінокімната</h1>
+      <p class="connection" id="connection" role="status" data-status="pending">Підключення…</p>
+    </div>
+
+    <div class="workspace">
+      <section class="screen-card" aria-label="Спільний плеєр">
+        <div class="stage">
+          <div class="stage-frame" id="stage-frame" hidden><div id="player"></div></div>
+          <div class="empty-player" id="empty-player">
+            <span class="empty-icon" aria-hidden="true"><i class="triangle"></i></span>
+            <h2>Готові до перегляду?</h2>
+            <p>Додайте посилання на відео з YouTube.</p>
+          </div>
+        </div>
+        <div class="controls">
+          <input class="seek" id="seek" type="range" min="0" max="1" step="0.1" value="0" aria-label="Перемотати для всіх" disabled>
+          <span class="time elapsed" id="elapsed">0:00</span>
+          <div class="transport-group">
+            <button class="button transport skip" id="skip-back" type="button" aria-label="Назад на 10 секунд для всіх" disabled>−10</button>
+            <button class="button transport" id="play" type="button" aria-label="Відтворити для всіх" disabled>
+              <i class="triangle" aria-hidden="true"></i><i class="pause-icon" aria-hidden="true" hidden></i>
+            </button>
+            <button class="button transport skip" id="skip-forward" type="button" aria-label="Вперед на 10 секунд для всіх" disabled>+10</button>
+          </div>
+          <span class="time duration" id="duration">0:00</span>
+        </div>
+        <div class="player-feedback" id="player-feedback" hidden>
+          <p id="player-message" role="status"></p>
+          <button class="button outline" id="resume" type="button" hidden>Увімкнути в мене</button>
+        </div>
+      </section>
+
+      <aside class="sidebar" aria-label="Налаштування кімнати">
+        <section class="panel">
+          <h2><span class="panel-icon video-icon" aria-hidden="true"><i class="triangle"></i></span> Додати відео</h2>
+          <form id="video-form">
+            <label for="video">Посилання на YouTube</label>
+            <input id="video" name="video" type="text" inputmode="url" placeholder="https://youtu.be/…" maxlength="2048" required>
+            <button class="button primary" id="add-video" type="submit" disabled>Завантажити відео <span aria-hidden="true">↗</span></button>
+          </form>
+          <p class="feedback" id="video-message" role="status" hidden></p>
+        </section>
+
+        <section class="panel invite-panel">
+          <h2><span class="panel-icon link-icon" aria-hidden="true"><i></i></span> Запросити друзів</h2>
+          <p>Поділіться посиланням або кодом кімнати.</p>
+          <label class="sr-only" for="room-link">Посилання на кімнату</label>
+          <input id="room-link" type="text" placeholder="Посилання на кімнату" readonly>
+          <button class="button outline copy-button" id="copy" type="button" disabled>Копіювати посилання <span aria-hidden="true" class="copy-icon"></span></button>
+          <div class="invite-code">
+            <label for="room-code">Код кімнати</label>
+            <div class="code-field">
+              <input id="room-code" type="text" placeholder="Код кімнати" readonly>
+              <button class="button outline" id="copy-code" type="button" aria-label="Копіювати код кімнати" disabled><span aria-hidden="true" class="copy-icon"></span></button>
+            </div>
+          </div>
+          <p class="feedback" id="copy-message" role="status" hidden></p>
+        </section>
+      </aside>
+    </div>
+
+    <footer class="room-footer"><span class="sync-icon" aria-hidden="true">↻</span> Відтворення, пауза й перемотування синхронізуються для всієї кімнати.</footer>
+  </main>
+
+  <dialog class="panel join-dialog" id="join-dialog" aria-labelledby="join-title">
+    <h2 id="join-title">Увійти в кімнату</h2>
+    <form id="join-form">
+      <label for="join-code">Код кімнати</label>
+      <input id="join-code" type="text" placeholder="C1lsIMS3mSVu" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="join-message" required autofocus>
+      <p class="feedback" id="join-message" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button class="button outline" id="join-cancel" type="button">Скасувати</button>
+        <button class="button primary" id="join-submit" type="submit">Увійти</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
